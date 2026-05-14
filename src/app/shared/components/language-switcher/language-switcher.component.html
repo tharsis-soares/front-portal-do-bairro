@@ -1,0 +1,13 @@
+<div class="lang-switcher" role="group" aria-label="Select language">
+  <button
+    *ngFor="let lang of langs"
+    type="button"
+    class="lang-btn"
+    [class.active]="isActive(lang.code)"
+    (click)="setLang(lang.code)"
+    [attr.aria-pressed]="isActive(lang.code)"
+    [attr.title]="lang.flag + ' ' + lang.label">
+    <span class="lang-flag">{{ lang.flag }}</span>
+    <span class="lang-label">{{ lang.label }}</span>
+  </button>
+</div>

@@ -1,0 +1,135 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <button (click)="logout()" class="logout-button">Logout</button>
+  </header>
+
+  <main class="admin-content">
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+      <div class="stat-card">
+        <h3>Total Beaches</h3>
+        <p class="stat-value">156</p>
+      </div>
+      <div class="stat-card">
+        <h3>Active Banners</h3>
+        <p class="stat-value">8</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Tenants</h3>
+        <p class="stat-value">{{tenants.length}}</p>
+      </div>
+    </section>
+
+    <!-- Admin Navigation -->
+    <section class="admin-nav">
+      <h2>Management</h2>
+      <ul>
+        <li><a routerLink="/admin/beaches">Manage Beaches</a></li>
+        <li><a routerLink="/admin/banners">Manage Banners</a></li>
+        <li><a routerLink="/admin/categories">Manage Categories</a></li>
+        <li><a routerLink="/admin/destinations">Manage Destinations</a></li>
+        <li><a routerLink="/admin/analytics">Analytics</a></li>
+      </ul>
+    </section>
+
+    <!-- Tenants Management Section -->
+    <section class="tenants-section">
+      <div class="section-header">
+        <h2>Tenant Management</h2>
+        <button class="btn-primary" (click)="openTenantModal()">+ New Tenant</button>
+        <button routerLink="/admin/users" class="btn-secondary">👥 Listar Usuários</button>
+      </div>
+
+      <!-- Tenants Table -->
+      <div class="tenants-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Slug</th>
+              <th>Plan</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tenant of tenants">
+              <td>{{tenant.name}}</td>
+              <td>{{tenant.slug}}</td>
+              <td>
+                <span class="badge" [class]="tenant.subscriptionPlan.toLowerCase()">
+                  {{tenant.subscriptionPlan}}
+                </span>
+              </td>
+              <td>
+                <span class="status-badge" [class.active]="tenant.active" [class.inactive]="!tenant.active">
+                  {{tenant.active ? 'Active' : 'Inactive'}}
+                </span>
+              </td>
+              <td class="actions">
+                <button class="btn-icon" (click)="editTenant(tenant)" title="Edit">✏️</button>
+                <button *ngIf="tenant.active" class="btn-icon" (click)="disableTenant(tenant)" title="Disable">🔴</button>
+                <button *ngIf="!tenant.active" class="btn-icon" (click)="enableTenant(tenant)" title="Enable">🟢</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tenant Modal -->
+  <div class="modal" *ngIf="showModal" (click)="closeModalOnBackdrop($event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>{{isEditing ? 'Edit Tenant' : 'Create New Tenant'}}</h3>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+
+      <form [formGroup]="tenantForm" (ngSubmit)="saveTenant()">
+        <div class="form-group">
+          <label>Name *</label>
+          <input type="text" formControlName="name" placeholder="Company Name">
+          <small *ngIf="tenantForm.get('name')?.invalid && tenantForm.get('name')?.touched">
+            Name is required
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Slug *</label>
+          <input type="text" formControlName="slug" placeholder="company-slug" [readonly]="isEditing">
+          <small>Unique identifier (only lowercase letters, numbers, and hyphens)</small>
+          <small *ngIf="tenantForm.get('slug')?.invalid && tenantForm.get('slug')?.touched">
+            Slug is required (a-z, 0-9, -)
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea formControlName="description" rows="3" placeholder="Company description"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Subscription Plan</label>
+          <select formControlName="subscriptionPlan">
+            <option value="FREE">FREE - Free</option>
+            <option value="BASIC">BASIC - R$ 49/mês</option>
+            <option value="PREMIUM">PREMIUM - R$ 99/mês</option>
+            <option value="ENTERPRISE">ENTERPRISE - Custom</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" [disabled]="tenantForm.invalid || isLoading">
+            {{isLoading ? 'Saving...' : (isEditing ? 'Update' : 'Create')}}
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="successMessage" class="success-message">✅ {{successMessage}}</div>
+      <div *ngIf="errorMessage" class="error-message">❌ {{errorMessage}}</div>
+    </div>
+  </div>
+</div>

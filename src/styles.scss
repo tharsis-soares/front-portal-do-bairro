@@ -1,0 +1,79 @@
+// ── CSS Variables ─────────────────────────────────────────────────────────────
+:root {
+  --sand:        #F5EDD6;
+  --sand-mid:    #E8D8B0;
+  --sand-dark:   #C9B07A;
+  --ocean:       #0C6E72;
+  --ocean-mid:   #1A9EA5;
+  --ocean-light: #54C5CC;
+  --coral:       #E8644A;
+  --lime:        #C8E63C;
+  --white:       #FFFFFF;
+  --text:        #1C2B2C;
+  --text-muted:  #6B7E7F;
+  --radius:      14px;
+  --transition:  .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+// ── Reset ─────────────────────────────────────────────────────────────────────
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--sand);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// ── Typography ────────────────────────────────────────────────────────────────
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+a { color: inherit; }
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul, ol { list-style: none; }
+
+button {
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+// ── Reveal animation (usado pela RevealDirective) ─────────────────────────────
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .7s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ── Scrollbar customizada ─────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb {
+  background: var(--sand-dark);
+  border-radius: 4px;
+
+  &:hover { background: var(--ocean-mid); }
+}

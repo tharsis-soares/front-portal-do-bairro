@@ -1,0 +1,6 @@
+<app-hero></app-hero>
+<app-hot-beaches></app-hot-beaches>
+<app-promo-banner></app-promo-banner>
+<app-categories></app-categories>
+<app-destinations></app-destinations>
+<app-testimonials></app-testimonials>

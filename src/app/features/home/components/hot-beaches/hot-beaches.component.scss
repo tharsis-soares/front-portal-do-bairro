@@ -1,0 +1,45 @@
+.hot-beaches {
+  background: #F5EDD6;
+  padding: 80px 60px;
+}
+
+.beaches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: #6B7E7F;
+  border: 2px dashed #C9B07A;
+  border-radius: 14px;
+}
+
+@media (max-width: 1024px) {
+  .beaches-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .hot-beaches {
+    padding: 48px 0 48px 16px;
+
+    // pull section-header back into padding
+    app-section-header {
+      padding-right: 16px;
+    }
+  }
+
+  .beaches-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    padding-right: 16px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+}

@@ -1,0 +1,151 @@
+<div class="container">
+  <div class="header">
+    <h2>Gerenciar Usuários por Tenant</h2>
+    <div class="header-actions">
+      <button class="btn-refresh" (click)="loadAllData()">
+        🔄 Atualizar
+      </button>
+      <button class="btn-clear" (click)="clearForm()">
+        🧹 Limpar
+      </button>
+    </div>
+  </div>
+
+  <!-- Form Section -->
+  <div class="form-section">
+    <h3>Adicionar Usuário ao Tenant</h3>
+    <form [formGroup]="assignForm" (ngSubmit)="assignUserToTenant()">
+      <div class="form-group">
+        <label for="userId">Usuário *</label>
+        <select id="userId" formControlName="userId" [class.error]="assignForm.get('userId')?.invalid && assignForm.get('userId')?.touched">
+          <option value="">-- Selecione um usuário --</option>
+          <option *ngFor="let user of users" [value]="user.id">
+            {{user.email}} - {{user.name || 'Sem nome'}}
+          </option>
+        </select>
+        <small *ngIf="assignForm.get('userId')?.invalid && assignForm.get('userId')?.touched">
+          Selecione um usuário
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="tenantId">Tenant *</label>
+        <select id="tenantId" formControlName="tenantId" [class.error]="assignForm.get('tenantId')?.invalid && assignForm.get('tenantId')?.touched">
+          <option value="">-- Selecione um tenant --</option>
+          <option *ngFor="let tenant of tenants" [value]="tenant.id">
+            {{tenant.name}} ({{tenant.slug}}) - {{tenant.active ? 'Ativo' : 'Inativo'}}
+          </option>
+        </select>
+        <small *ngIf="assignForm.get('tenantId')?.invalid && assignForm.get('tenantId')?.touched">
+          Selecione um tenant
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="role">Role / Permissão *</label>
+        <select id="role" formControlName="role">
+          <option value="USER">👤 USER - Usuário comum</option>
+          <option value="TENANT_ADMIN">👑 TENANT_ADMIN - Admin do tenant</option>
+        </select>
+        <small>Define as permissões do usuário dentro deste tenant</small>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" (click)="clearForm()">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="assignForm.invalid || isLoading">
+          {{isLoading ? 'Adicionando...' : '➕ Adicionar Usuário ao Tenant'}}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Users List Section -->
+  <div class="list-section">
+    <h3>Usuários e seus Tenants</h3>
+
+    <div class="search-box">
+      <input type="text" [(ngModel)]="searchTerm" placeholder="🔍 Buscar usuário..." class="search-input">
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Email</th>
+            <th>Nome</th>
+            <th>Tenants Associados</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td class="email-cell">{{user.email}}</td>
+            <td>{{user.name || '-'}}</td>
+            <td class="tenants-cell">
+              <div class="tenant-badges">
+                <span *ngFor="let t of user.tenants" class="tenant-badge" [class.admin]="t.role === 'TENANT_ADMIN'">
+                  {{t.name}} <small>({{t.role === 'TENANT_ADMIN' ? 'Admin' : 'User'}})</small>
+                  <button class="remove-tenant" (click)="removeUserFromTenant(user.id, t.id)" title="Remover">×</button>
+                </span>
+                <span *ngIf="!user.tenants?.length" class="no-tenants">Nenhum tenant associado</span>
+              </div>
+            </td>
+            <td class="actions-cell">
+              <button class="btn-icon" (click)="loadUserTenants(user.id)" title="Ver detalhes">👁️</button>
+              <button class="btn-icon" (click)="openAssignModal(user)" title="Adicionar tenant">➕</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="usersWithTenants.length === 0 && !isLoading" class="empty-state">
+      <p>Nenhum usuário encontrado</p>
+    </div>
+  </div>
+
+  <!-- Modal para associar tenant -->
+  <div class="modal" *ngIf="showModal" (click)="closeModalOnBackdrop($event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Adicionar Tenant para: {{selectedUser?.email}}</h3>
+        <button class="close-btn" (click)="closeModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Selecione o Tenant</label>
+          <select [(ngModel)]="selectedTenantId" class="modal-select">
+            <option value="">-- Selecione --</option>
+            <option *ngFor="let tenant of availableTenantsForUser" [value]="tenant.id">
+              {{tenant.name}} ({{tenant.slug}})
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Role</label>
+          <select [(ngModel)]="selectedRole" class="modal-select">
+            <option value="USER">USER - Usuário comum</option>
+            <option value="TENANT_ADMIN">TENANT_ADMIN - Administrador</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeModal()">Cancelar</button>
+        <button class="btn-primary" (click)="assignFromModal()" [disabled]="!selectedTenantId">
+          Adicionar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="success-message">
+    ✅ {{successMessage}}
+  </div>
+  <div *ngIf="errorMessage" class="error-message">
+    ❌ {{errorMessage}}
+  </div>
+</div>

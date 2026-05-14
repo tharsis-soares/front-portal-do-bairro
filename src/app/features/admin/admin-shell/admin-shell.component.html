@@ -1,0 +1,32 @@
+<div class="shell" [class.collapsed]="!sidebarOpen">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo">Guia da Ferrugem</span>
+      <button class="toggle-btn" (click)="toggleSidebar()" title="Toggle sidebar">☰</button>
+    </div>
+
+    <nav class="nav">
+      <a
+        *ngFor="let item of navItems"
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span class="nav-label">{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info" *ngIf="user">
+        <span class="user-email">{{ user.email }}</span>
+        <span class="user-role">{{ primaryRole() }}</span>
+      </div>
+      <button class="logout-btn" (click)="logout()">Sair</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

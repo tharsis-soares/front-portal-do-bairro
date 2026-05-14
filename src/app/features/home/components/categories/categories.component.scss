@@ -1,0 +1,134 @@
+.categories-section {
+  padding: 80px 60px;
+  background: linear-gradient(180deg, #F5EDD6 0%, #EDE0C4 100%);
+}
+
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+
+.cat-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-width: 110px;
+
+  .tab-icon {
+    font-size: 1.6rem;
+    transition: transform var(--transition);
+  }
+
+  &:hover,
+  &.active {
+    background: var(--white);
+    border-color: var(--ocean-mid);
+    color: var(--ocean);
+    box-shadow: 0 4px 16px rgba(12, 110, 114, .15);
+  }
+
+  &.active .tab-icon {
+    transform: scale(1.15);
+  }
+}
+
+.cat-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  animation: fadeSlideUp .4s ease;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mini-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .07);
+  transition: var(--transition);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(12, 110, 114, .15);
+  }
+}
+
+.mini-card-img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  display: block;
+}
+
+.mini-card-body {
+  padding: 14px 16px;
+}
+
+.mini-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.mini-card-sub {
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .cat-content { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .categories-section {
+    padding: 48px 0 48px;
+  }
+
+  .cat-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 0 16px 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 24px;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .cat-tab {
+    flex-direction: row;
+    min-width: auto;
+    flex-shrink: 0;
+    padding: 7px 14px;
+    gap: 6px;
+
+    .tab-icon { font-size: 1rem; }
+  }
+
+  .cat-content {
+    grid-template-columns: 1fr;
+    padding: 0 16px;
+  }
+}

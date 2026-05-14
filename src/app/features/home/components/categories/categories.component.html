@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+<section class="categories-section">
+  <app-section-header
+    [eyebrow]="t('categories.eyebrow')"
+    [title]="t('categories.title')">
+  </app-section-header>
+
+  <div class="cat-tabs">
+    <div
+      *ngFor="let tab of tabs"
+      class="cat-tab"
+      [class.active]="activeTab === tab.id"
+      (click)="switchTab(tab.id)">
+      <span class="tab-icon">{{ tab.icon }}</span>
+      {{ t('categories.tabs.' + tab.id) }}
+    </div>
+  </div>
+
+  <div class="cat-content">
+    <div class="mini-card" *ngFor="let item of getActiveItems()">
+      <img class="mini-card-img" [src]="item.img" [alt]="item.title" loading="lazy" />
+      <div class="mini-card-body">
+        <div class="mini-card-title">{{ item.title }}</div>
+        <div class="mini-card-sub">{{ item.sub }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+</ng-container>

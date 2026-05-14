@@ -1,0 +1,49 @@
+<ng-container *transloco="let t">
+
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <a routerLink="/" class="logo">Guia da <span>Ferrugem</span></a>
+
+  <!-- Desktop links -->
+  <ul class="nav-links" role="list">
+    <li *ngFor="let link of links">
+      <a [routerLink]="link.href" routerLinkActive="active">{{ t(link.key) }}</a>
+    </li>
+  </ul>
+
+  <div class="nav-right">
+    <app-language-switcher></app-language-switcher>
+    <a routerLink="/admin" class="nav-admin">{{ t('navbar.entry') }}</a>
+
+    <!-- Hamburger -->
+    <button
+      class="nav-hamburger"
+      type="button"
+      [class.open]="menuOpen()"
+      (click)="toggleMenu()"
+      [attr.aria-label]="t('navbar.cta')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" [class.open]="menuOpen()" role="dialog">
+  <ul>
+    <li *ngFor="let link of links">
+      <a [routerLink]="link.href" routerLinkActive="active" (click)="closeMenu()">
+        {{ t(link.key) }}
+      </a>
+    </li>
+    <li>
+      <a routerLink="/admin" (click)="closeMenu()">{{ t('navbar.admin') }}</a>
+    </li>
+  </ul>
+  <div class="mobile-lang">
+    <app-language-switcher></app-language-switcher>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="mobile-overlay" [class.open]="menuOpen()" (click)="closeMenu()"></div>
+
+</ng-container>

@@ -1,0 +1,48 @@
+<div class="auth-container">
+  <div class="auth-box">
+    <h1>Create Account</h1>
+    <p class="subtitle">Join Guia da Ferrugem</p>
+
+    <div class="success-alert" *ngIf="success">{{ success }}</div>
+
+    <form *ngIf="!success" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" placeholder="your@email.com"
+          [class.error]="form.get('email')?.invalid && form.get('email')?.touched" />
+        <span class="error-message" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Please enter a valid email
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" placeholder="Min. 8 characters"
+          [class.error]="form.get('password')?.invalid && form.get('password')?.touched" />
+        <span class="error-message" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Password must be at least 8 characters
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="••••••••"
+          [class.error]="form.errors?.['mismatch'] && form.get('confirmPassword')?.touched" />
+        <span class="error-message" *ngIf="form.errors?.['mismatch'] && form.get('confirmPassword')?.touched">
+          Passwords do not match
+        </span>
+      </div>
+
+      <div class="error-alert" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" [disabled]="form.invalid || loading" class="submit-button">
+        {{ loading ? 'Creating account…' : 'Create Account' }}
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <span>Already have an account?</span>
+      <a routerLink="/login">Sign in</a>
+    </div>
+  </div>
+</div>

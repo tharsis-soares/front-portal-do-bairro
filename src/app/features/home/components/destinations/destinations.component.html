@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+<section class="destinations-section">
+  <app-section-header
+    [eyebrow]="t('destinations.eyebrow')"
+    [title]="t('destinations.title')">
+  </app-section-header>
+
+  <div class="destinations-grid">
+    <div
+      *ngFor="let dest of destinations"
+      class="dest-card"
+      [class.dest-card--featured]="dest.featured"
+      role="button"
+      tabindex="0">
+
+      <img [src]="dest.imageUrl" [alt]="dest.name" loading="lazy" />
+
+      <div class="dest-overlay">
+        <div class="dest-name">{{ dest.name }}</div>
+        <div class="dest-count">
+          {{ t('destinations.count', { beachCount: dest.beachCount, attractionCount: dest.attractionCount }) }}
+        </div>
+      </div>
+
+      <div class="dest-arrow" aria-hidden="true">→</div>
+    </div>
+  </div>
+</section>
+</ng-container>

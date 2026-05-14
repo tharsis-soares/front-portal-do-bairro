@@ -1,0 +1,213 @@
+// ── Host ──────────────────────────────────────────────────────────────────────
+:host {
+  display: block;
+
+  @media (max-width: 768px) {
+    flex-shrink: 0;
+    width: 200px;
+  }
+}
+
+// ── Card ──────────────────────────────────────────────────────────────────────
+.beach-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(12,110,114,.08);
+  transition: transform .35s, box-shadow .35s;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(12,110,114,.18);
+
+    .card-img-wrap img { transform: scale(1.07); }
+  }
+
+  &:focus-visible {
+    outline: 3px solid #0C6E72;
+    outline-offset: 3px;
+  }
+}
+
+// ── Image wrap ────────────────────────────────────────────────────────────────
+.card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+
+  @media (max-width: 768px) {
+    aspect-ratio: unset;
+    height: 130px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .6s ease;
+  }
+}
+
+.card-img-overlay {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.45), transparent 55%);
+  }
+}
+
+.card-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: #E8644A;
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.card-like {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(255,255,255,.88);
+    border: none;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    cursor: pointer;
+    font-size: .82rem;
+    transition: transform .15s;
+
+    &:active { transform: scale(.9); }
+  }
+}
+
+.card-wave {
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    position: absolute;
+    bottom: 8px; right: 10px;
+    font-size: .62rem;
+    color: #fff;
+    font-weight: 700;
+  }
+}
+
+.card-price {
+  position: absolute;
+  bottom: 12px; right: 12px;
+  background: rgba(12,110,114,.9);
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+// ── Body ──────────────────────────────────────────────────────────────────────
+.card-body {
+  padding: 18px;
+
+  @media (max-width: 768px) {
+    padding: 10px 12px 12px;
+  }
+}
+
+.card-category {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1A9EA5;
+  margin-bottom: 4px;
+
+  @media (max-width: 768px) {
+    font-size: .6rem;
+    margin-bottom: 2px;
+  }
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1C2B2C;
+  line-height: 1.25;
+  margin-bottom: 6px;
+
+  @media (max-width: 768px) {
+    font-size: .9rem;
+    margin-bottom: 3px;
+  }
+}
+
+.card-location {
+  font-size: .8rem;
+  color: #6B7E7F;
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: 768px) {
+    font-size: .67rem;
+    margin-bottom: 6px;
+  }
+}
+
+.card-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 10px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 0;
+  }
+}
+
+.star {
+  color: #F5A623;
+  font-size: .85rem;
+
+  &--empty { color: #ddd; }
+
+  @media (max-width: 768px) {
+    font-size: .75rem;
+  }
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(0,0,0,.06);
+  font-size: .8rem;
+  color: #6B7E7F;
+
+  strong { color: #1C2B2C; }
+
+  @media (max-width: 768px) {
+    display: none;
+  }
+}

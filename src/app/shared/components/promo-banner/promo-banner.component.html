@@ -1,0 +1,11 @@
+<a
+  [href]="banner.link || '#'"
+  [class]="'promo-banner ' + (banner.layout || 'promo')"
+  (click)="onBannerClick()"
+>
+  <img [src]="banner.imageUrl" [alt]="banner.title" />
+  <div class="banner-content">
+    <h3>{{ banner.title }}</h3>
+    <p *ngIf="banner.subtitle">{{ banner.subtitle }}</p>
+  </div>
+</a>

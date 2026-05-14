@@ -1,0 +1,137 @@
+$sidebar-width: 240px;
+$sidebar-collapsed: 64px;
+$primary: #667eea;
+$dark: #2c3e50;
+$bg: #f5f6fa;
+
+.shell {
+  display: grid;
+  grid-template-columns: $sidebar-width 1fr;
+  min-height: 100vh;
+  transition: grid-template-columns 0.25s ease;
+
+  &.collapsed {
+    grid-template-columns: $sidebar-collapsed 1fr;
+
+    .sidebar {
+      .logo, .nav-label, .user-info, .logout-btn span { display: none; }
+      .sidebar-header { justify-content: center; }
+      .sidebar-footer { padding: 1rem 0.5rem; justify-content: center; }
+      .nav-item { justify-content: center; padding: 0.875rem 0; }
+      .logout-btn { width: 100%; }
+    }
+  }
+}
+
+.sidebar {
+  background: $dark;
+  color: #ecf0f1;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+
+  .sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    min-height: 64px;
+
+    .logo {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: #95a5a6;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      flex-shrink: 0;
+      &:hover { color: white; }
+    }
+  }
+
+  .nav {
+    flex: 1;
+    padding: 1rem 0;
+    overflow-y: auto;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      color: #95a5a6;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+
+      .nav-icon { font-size: 1.1rem; flex-shrink: 0; }
+
+      &:hover { color: white; background: rgba(255,255,255,0.05); }
+      &.active { color: white; background: $primary; border-radius: 0 8px 8px 0; }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      overflow: hidden;
+
+      .user-email {
+        font-size: 0.8rem;
+        color: #bdc3c7;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .user-role {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $primary;
+        font-weight: 600;
+      }
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #ecf0f1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+      text-align: center;
+
+      &:hover { background: rgba(255,255,255,0.15); }
+    }
+  }
+}
+
+.content {
+  background: $bg;
+  overflow-y: auto;
+  min-height: 100vh;
+}

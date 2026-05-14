@@ -1,0 +1,25 @@
+<ng-container *transloco="let t">
+<section class="hot-beaches">
+  <app-section-header
+    [eyebrow]="t('hot_beaches.eyebrow')"
+    [title]="t('hot_beaches.title')">
+  </app-section-header>
+
+  <app-skeleton-loader
+    *ngIf="loading"
+    type="card"
+    [count]="4">
+  </app-skeleton-loader>
+
+  <div *ngIf="!loading && beaches.length > 0" class="beaches-grid">
+    <app-beach-card
+      *ngFor="let beach of beaches"
+      [beach]="beach">
+    </app-beach-card>
+  </div>
+
+  <div *ngIf="!loading && beaches.length === 0" class="empty-state">
+    <p>{{ t('hot_beaches.empty') }}</p>
+  </div>
+</section>
+</ng-container>

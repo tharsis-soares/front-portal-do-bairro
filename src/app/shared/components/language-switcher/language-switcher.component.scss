@@ -1,0 +1,49 @@
+.lang-switcher {
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, .1);
+  border-radius: 30px;
+  padding: 3px;
+}
+
+.lang-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  border-radius: 26px;
+  padding: 5px 10px;
+  color: rgba(255, 255, 255, .65);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+  white-space: nowrap;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, .2);
+    color: #fff;
+  }
+}
+
+.lang-flag {
+  font-size: .9rem;
+  line-height: 1;
+}
+
+.lang-label {
+  font-size: .72rem;
+}
+
+// Compact on small screens: hide label, show flag only
+@media (max-width: 1024px) {
+  .lang-label { display: none; }
+  .lang-btn   { padding: 5px 8px; }
+}

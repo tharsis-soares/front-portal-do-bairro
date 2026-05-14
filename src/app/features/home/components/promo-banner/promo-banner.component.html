@@ -1,0 +1,19 @@
+<ng-container *transloco="let t">
+<div class="promo-banner">
+  <img
+    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80"
+    [attr.alt]="t('promo_banner.title')"
+    class="promo-img" />
+  <div class="promo-body">
+    <div class="eyebrow">{{ t('promo_banner.eyebrow') }}</div>
+    <h2>{{ t('promo_banner.title') }}</h2>
+    <p>{{ t('promo_banner.description') }}</p>
+    <button class="btn-promo" type="button">{{ t('promo_banner.cta') }}</button>
+  </div>
+  <img
+    src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80"
+    alt=""
+    aria-hidden="true"
+    class="promo-img" />
+</div>
+</ng-container>

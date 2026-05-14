@@ -1,0 +1,58 @@
+<div class="login-container">
+  <div class="login-box">
+    <h1>Guia da Ferrugem</h1>
+    <p class="subtitle">Sign in to your account</p>
+
+    <div class="error-alert warning" *ngIf="sessionRevokedWarning">
+      Your session was terminated because your login was used from another location.
+      Please sign in again.
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="your@email.com"
+          [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        />
+        <span class="error-message" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+          Please enter a valid email
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        />
+        <span class="error-message" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+          Password must be at least 6 characters
+        </span>
+      </div>
+
+      <div class="error-alert" *ngIf="error">
+        {{ error }}
+        <button *ngIf="showResendLink" type="button" class="link-button" (click)="resendVerification()">
+          Resend verification email
+        </button>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid || loading" class="submit-button">
+        {{ loading ? 'Signing in…' : 'Sign In' }}
+      </button>
+    </form>
+
+    <div class="auth-links">
+      <a routerLink="/forgot-password">Forgot password?</a>
+      <span>·</span>
+      <a routerLink="/register">Create account</a>
+    </div>
+  </div>
+</div>

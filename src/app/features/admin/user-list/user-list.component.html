@@ -1,0 +1,89 @@
+<div class="container">
+  <div class="header">
+    <h2>👥 Usuários do Sistema</h2>
+    <!-- user-list.component.html - add button after h2 -->
+    <button class="btn-add" (click)="openAddUserModal()">➕ Novo Usuário</button>
+    <button class="btn-refresh" (click)="loadUsers()">🔄 Atualizar</button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    <p>Carregando usuários...</p>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!isLoading" class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Admin</th>
+          <th>Status</th>
+          <th>Verificado</th>
+          <th>Tenants Associados</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td class="email">{{ user.email }}</td>
+          <td>
+            <span class="badge" [class.admin]="user.platformAdmin">
+              {{ user.platformAdmin ? 'Admin Global' : 'Usuário' }}
+            </span>
+          </td>
+          <td>
+            <span class="status" [class.active]="user.active" [class.inactive]="!user.active">
+              {{ user.active ? 'Ativo' : 'Inativo' }}
+            </span>
+          </td>
+          <td>
+            <span class="verified" [class.yes]="user.emailVerified" [class.no]="!user.emailVerified">
+              {{ user.emailVerified ? '✅ Verificado' : '⏳ Pendente' }}
+            </span>
+          </td>
+          <td class="tenants-cell">
+            <div class="tenant-badges">
+              <span *ngFor="let tenant of user.tenants" class="tenant-badge" [class.admin-role]="tenant.role === 'TENANT_ADMIN'">
+                {{ tenant.name }}
+                <span class="tenant-role">({{ tenant.role === 'TENANT_ADMIN' ? 'Admin' : 'User' }})</span>
+              </span>
+              <span *ngIf="!user.tenants?.length" class="no-tenants">Nenhum tenant</span>
+            </div>
+          </td>
+          <td class="actions">
+            <button *ngIf="!user.platformAdmin" class="btn-role" (click)="toggleAdminRole(user)">👑 Tornar Admin</button>
+            <button class="btn-status" (click)="toggleUserStatus(user)">{{ user.active ? '🔒 Desativar' : '✅ Ativar' }}</button>
+            <button *ngIf="!user.emailVerified" class="btn-resend" (click)="resendVerification(user)">📧 Reenviar</button>
+            <button class="btn-delete" (click)="deleteUser(user)">🗑️ Deletar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!isLoading && users.length === 0" class="empty-state">
+    <p>Nenhum usuário encontrado</p>
+  </div>
+
+  <!-- add modal HTML at bottom of component -->
+<div *ngIf="showAddModal" class="modal">
+  <div class="modal-content">
+    <h3>Novo Usuário</h3>
+    <form [formGroup]="addUserForm">
+      <input type="email" formControlName="email" placeholder="Email" required>
+      <input type="password" formControlName="password" placeholder="Senha" required>
+      <label>
+        <input type="checkbox" formControlName="platformAdmin">
+        Admin Global
+      </label>
+      <div style="display: flex; gap: 8px; margin-top: 16px;">
+        <button type="button" (click)="addUser()" [disabled]="!addUserForm.valid">Salvar</button>
+        <button type="button" (click)="closeModal()">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+</div>

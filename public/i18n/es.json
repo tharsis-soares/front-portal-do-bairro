@@ -1,0 +1,90 @@
+{
+  "navbar": {
+    "links": {
+      "beaches": "Playas",
+      "restaurants": "Restaurantes",
+      "accommodation": "Alojamiento",
+      "events": "Eventos",
+      "activities": "Actividades",
+      "destinations": "Destinos"
+    },
+    "cta": "Explorar",
+    "entry": "Login"
+  },
+  "hero": {
+    "eyebrow": "Portal de Playas de Brasil",
+    "title": "Descubre Playas <em>Inolvidables</em>",
+    "description": "Las mejores playas, restaurantes, alojamiento y actividades — seleccionados por nuestros expertos locales para que disfrutes al máximo.",
+    "cta": {
+      "explore": "🔍 Explorar Playas",
+      "destinations": "▶ Ver Destinos"
+    },
+    "stats": {
+      "beaches": "Playas registradas",
+      "restaurants": "Restaurantes",
+      "activities": "Actividades"
+    },
+    "scroll": "bajar"
+  },
+  "hot_beaches": {
+    "eyebrow": "Destacados",
+    "title": "Playas <em>Más Queridas</em>",
+    "empty": "No hay playas destacadas en este momento.",
+    "condition": "Condición",
+    "free": "Gratis"
+  },
+  "promo_banner": {
+    "eyebrow": "Socio destacado",
+    "title": "Sabores del Mar a Orillas de la Playa",
+    "description": "Los mejores frutos del mar con vista al océano. Reserva tu mesa ahora.",
+    "cta": "Reservar Mesa →"
+  },
+  "categories": {
+    "eyebrow": "Explora por categoría",
+    "title": "Todo lo que <em>necesitas</em> en la playa",
+    "tabs": {
+      "restaurantes": "Restaurantes",
+      "hospedagem": "Alojamiento",
+      "eventos": "Eventos",
+      "atividades": "Actividades",
+      "surf": "Clases de Surf",
+      "passeios": "Paseos",
+      "trilhas": "Senderos"
+    }
+  },
+  "destinations": {
+    "eyebrow": "Destinos imperdibles",
+    "title": "Explora la <em>Costa de Brasil</em>",
+    "count": "{{ beachCount }} playas • {{ attractionCount }} atracciones"
+  },
+  "footer": {
+    "brand": {
+      "description": "El mayor portal de playas de Brasil. Descubre, planifica y vive experiencias inolvidables junto al mar."
+    },
+    "explore": {
+      "title": "Explorar",
+      "beaches": "Playas",
+      "restaurants": "Restaurantes",
+      "accommodation": "Alojamiento",
+      "events": "Eventos"
+    },
+    "activities": {
+      "title": "Actividades",
+      "surf": "Surf",
+      "diving": "Buceo",
+      "tours": "Paseos",
+      "trails": "Senderos"
+    },
+    "company": {
+      "title": "BeachScape",
+      "about": "Sobre nosotros",
+      "partners": "Socios",
+      "become_partner": "Sé un socio",
+      "admin": "⚙ Panel Admin"
+    },
+    "bottom": {
+      "copyright": "© 2026 BeachScape. Todos los derechos reservados.",
+      "tagline": "Hecho con 🌊 para los amantes del mar"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Beach<span>Scape</span></div>
+      <p>{{ t('footer.brand.description') }}</p>
+    </div>
+    <div class="footer-col">
+      <h4>{{ t('footer.explore.title') }}</h4>
+      <ul>
+        <li><a href="#">{{ t('footer.explore.beaches') }}</a></li>
+        <li><a href="#">{{ t('footer.explore.restaurants') }}</a></li>
+        <li><a href="#">{{ t('footer.explore.accommodation') }}</a></li>
+        <li><a href="#">{{ t('footer.explore.events') }}</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>{{ t('footer.activities.title') }}</h4>
+      <ul>
+        <li><a href="#">{{ t('footer.activities.surf') }}</a></li>
+        <li><a href="#">{{ t('footer.activities.diving') }}</a></li>
+        <li><a href="#">{{ t('footer.activities.tours') }}</a></li>
+        <li><a href="#">{{ t('footer.activities.trails') }}</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>{{ t('footer.company.title') }}</h4>
+      <ul>
+        <li><a href="#">{{ t('footer.company.about') }}</a></li>
+        <li><a href="#">{{ t('footer.company.partners') }}</a></li>
+        <li><a href="#">{{ t('footer.company.become_partner') }}</a></li>
+        <li><a href="#">{{ t('footer.company.admin') }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>{{ t('footer.bottom.copyright') }}</span>
+    <span>{{ t('footer.bottom.tagline') }}</span>
+  </div>
+</footer>
+</ng-container>

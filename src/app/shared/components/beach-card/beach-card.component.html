@@ -1,0 +1,28 @@
+<article class="beach-card" role="button" tabindex="0">
+  <div class="card-img-wrap">
+    <img [src]="beach.imageUrl" [alt]="beach.name" loading="lazy" />
+    <div class="card-img-overlay"></div>
+    <span class="card-badge" *ngIf="beach.badgeText"
+      [style.background]="beach.badgeColor || null">{{ beach.badgeText }}</span>
+    <button class="card-like" aria-label="Favoritar" (click)="$event.stopPropagation()">🤍</button>
+    <span class="card-wave" *ngIf="beach.waveInfo">🌊 {{ beach.waveInfo }}</span>
+    <!-- desktop only price tag -->
+    <span class="card-price">{{ beach.price || 'Grátis' }}</span>
+  </div>
+
+  <div class="card-body">
+    <div class="card-category">{{ beach.category }}</div>
+    <h3 class="card-title">{{ beach.name }}</h3>
+    <div class="card-location">📍 {{ beach.location || beach.description }}</div>
+
+    <div class="card-stars" [attr.aria-label]="'Avaliação: ' + beach.rating + ' de 5'">
+      <span *ngFor="let filled of beach.rating | stars"
+        class="star" [class.star--empty]="!filled">★</span>
+    </div>
+
+    <div class="card-footer">
+      <span>Condição: <strong>{{ beach.condition || 'Boa' }}</strong></span>
+      <span *ngIf="beach.waveInfo" class="card-footer-wave">{{ beach.waveInfo }}</span>
+    </div>
+  </div>
+</article>

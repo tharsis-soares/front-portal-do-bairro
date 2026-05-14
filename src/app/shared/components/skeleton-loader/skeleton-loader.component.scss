@@ -1,0 +1,119 @@
+.skeleton-loader {
+  &.card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+
+    .skeleton-item {
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f0f0f0;
+
+      .shimmer {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+
+      &::after {
+        content: '';
+        display: block;
+        height: 80px;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+    }
+  }
+
+  &.text {
+    .skeleton-item {
+      height: 20px;
+      background-color: #f0f0f0;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+
+      .shimmer {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+    }
+  }
+
+  &.circle {
+    display: flex;
+    gap: 1rem;
+
+    .skeleton-item {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-color: #f0f0f0;
+
+      .shimmer {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+    }
+  }
+
+  &.rectangle {
+    .skeleton-item {
+      width: v-bind(width);
+      height: v-bind(height);
+      background-color: #f0f0f0;
+      border-radius: 8px;
+
+      .shimmer {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          #f0f0f0 25%,
+          #e0e0e0 50%,
+          #f0f0f0 75%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+      }
+    }
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: calc(200% + 200px) 0;
+  }
+}

@@ -1,0 +1,11 @@
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <a
+    *ngFor="let tab of tabs"
+    [routerLink]="tab.path"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: tab.exact }"
+    class="tab">
+    <span class="tab-icon">{{ tab.icon }}</span>
+    <span class="tab-label">{{ tab.label }}</span>
+  </a>
+</nav>

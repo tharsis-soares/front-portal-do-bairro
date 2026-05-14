@@ -1,0 +1,27 @@
+<ng-container *transloco="let t">
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">{{ t('hero.eyebrow') }}</div>
+    <h1 [innerHTML]="safeTitle()"></h1>
+    <p>{{ t('hero.description') }}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#hot">{{ t('hero.cta.explore') }}</a>
+      <a class="btn-ghost" href="#">{{ t('hero.cta.destinations') }}</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat" *ngFor="let stat of stats">
+      <span class="stat-number">{{ stat.number }}</span>
+      <span class="stat-label">{{ t(stat.key) }}</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>{{ t('hero.scroll') }}</span>
+  </div>
+</section>
+</ng-container>

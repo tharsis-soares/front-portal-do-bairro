@@ -1,0 +1,90 @@
+{
+  "navbar": {
+    "links": {
+      "beaches": "Beaches",
+      "restaurants": "Restaurants",
+      "accommodation": "Accommodation",
+      "events": "Events",
+      "activities": "Activities",
+      "destinations": "Destinations"
+    },
+    "cta": "Explore",
+    "entry": "Login"
+  },
+  "hero": {
+    "eyebrow": "Brazilian Beaches Portal",
+    "title": "Discover <em>Unforgettable</em> Beaches",
+    "description": "The best beaches, restaurants, accommodation and activities — curated by our local experts for you to enjoy to the fullest.",
+    "cta": {
+      "explore": "🔍 Explore Beaches",
+      "destinations": "▶ View Destinations"
+    },
+    "stats": {
+      "beaches": "Registered beaches",
+      "restaurants": "Restaurants",
+      "activities": "Activities"
+    },
+    "scroll": "scroll"
+  },
+  "hot_beaches": {
+    "eyebrow": "Featured",
+    "title": "Most <em>Beloved</em> Beaches",
+    "empty": "No featured beaches at the moment.",
+    "condition": "Condition",
+    "free": "Free"
+  },
+  "promo_banner": {
+    "eyebrow": "Featured partner",
+    "title": "Ocean Flavours by the Shore",
+    "description": "The finest seafood with ocean views. Book your table now.",
+    "cta": "Book a Table →"
+  },
+  "categories": {
+    "eyebrow": "Explore by category",
+    "title": "Everything you <em>need</em> at the beach",
+    "tabs": {
+      "restaurantes": "Restaurants",
+      "hospedagem": "Accommodation",
+      "eventos": "Events",
+      "atividades": "Activities",
+      "surf": "Surf Lessons",
+      "passeios": "Tours",
+      "trilhas": "Trails"
+    }
+  },
+  "destinations": {
+    "eyebrow": "Must-see destinations",
+    "title": "Explore <em>Brazil's Coastline</em>",
+    "count": "{{ beachCount }} beaches • {{ attractionCount }} attractions"
+  },
+  "footer": {
+    "brand": {
+      "description": "Brazil's largest beach portal. Discover, plan and live unforgettable experiences by the sea."
+    },
+    "explore": {
+      "title": "Explore",
+      "beaches": "Beaches",
+      "restaurants": "Restaurants",
+      "accommodation": "Accommodation",
+      "events": "Events"
+    },
+    "activities": {
+      "title": "Activities",
+      "surf": "Surf",
+      "diving": "Diving",
+      "tours": "Tours",
+      "trails": "Trails"
+    },
+    "company": {
+      "title": "BeachScape",
+      "about": "About us",
+      "partners": "Partners",
+      "become_partner": "Become a partner",
+      "admin": "⚙ Admin Panel"
+    },
+    "bottom": {
+      "copyright": "© 2026 BeachScape. All rights reserved.",
+      "tagline": "Made with 🌊 for ocean lovers"
+    }
+  }
+}
